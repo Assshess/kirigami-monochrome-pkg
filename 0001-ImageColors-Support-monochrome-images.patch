@@ -1,4 +1,4 @@
-From 67adc24a92ee067973cfa9a024dc62be316ca088 Mon Sep 17 00:00:00 2001
+From 473b6fccf890d996c0c8e272db4ee3430680141d Mon Sep 17 00:00:00 2001
 From: Alessandro Perez <ssanperezdev26@gmail.com>
 Date: Fri, 6 Nov 2026 23:54:52 -0400
 Subject: [PATCH] ImageColors: Support monochrome images
@@ -56,10 +56,10 @@ index 3a57f33f..d9a610c0 100644
          // Do not attempt to grabToImage on an item whose window is invisible.
          failOnWarning(/.?/);
 diff --git a/src/imagecolors.cpp b/src/imagecolors.cpp
-index 426c6247..2f318edb 100644
+index 2c3790e8..e736a8cd 100644
 --- a/src/imagecolors.cpp
 +++ b/src/imagecolors.cpp
-@@ -374,6 +374,42 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
+@@ -379,6 +379,42 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
          }
      } // END omp parallel for
  
@@ -102,7 +102,7 @@ index 426c6247..2f318edb 100644
      if (imageData.m_samples.isEmpty()) {
          return imageData;
      }
-@@ -408,7 +444,12 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
+@@ -413,7 +449,12 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
          positionColorMP(imageData.m_samples, imageData.m_clusters, numCore);
      }
  
@@ -116,7 +116,7 @@ index 426c6247..2f318edb 100644
          return getClusterScore(a) > getClusterScore(b);
      });
  
-@@ -550,15 +591,20 @@ void ImageColors::postProcess(ImageData &imageData) const
+@@ -555,15 +596,20 @@ void ImageColors::postProcess(ImageData &imageData) const
      adjustSaturation(imageData.m_highlight);
      adjustSaturation(imageData.m_average);
  
@@ -153,5 +153,5 @@ index be189364..d09df398 100644
      QColor m_dominant = Qt::transparent;
      QColor m_dominantContrast;
 -- 
-2.56.0
+2.56.1
 

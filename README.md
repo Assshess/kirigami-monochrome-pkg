@@ -1,6 +1,7 @@
 # kirigami with monochrome ImageColors fix
 
-Local rebuild of Arch's `kirigami` 6.31.0-1 plus one patch:
+Local rebuild of Arch's `kirigami` 6.32.0-1 plus the fix that is already merged
+upstream (commit `473b6fcc`, MR !2227) but missed the 6.32.0 release.
 `ImageColors` returned an empty palette for black/white/gray images, so Plasma's
 "accent color from wallpaper" fell back to the color scheme's blue.
 Upstream bug: https://bugs.kde.org/show_bug.cgi?id=468299
@@ -8,18 +9,18 @@ Upstream bug: https://bugs.kde.org/show_bug.cgi?id=468299
 ## Build and install
 
     makepkg -f
-    sudo pacman -U kirigami-6.31.0-1.1-x86_64.pkg.tar.zst
+    sudo pacman -U kirigami-6.32.0-1.1-x86_64.pkg.tar.zst
     systemctl --user restart plasma-plasmashell
 
 ## Why this is safe to update over
 
 - Same files as the official package (identical file list, exported symbols,
   dependencies, no install scripts, no provides/conflicts).
-- Source is pinned to the exact commit the official 6.31.0-1 was built from, so
-  nothing besides `src/imagecolors.{cpp,h}` differs.
-- `pkgrel=1.1` sorts below the next official release (`-2`, or a new `pkgver`),
-  so a normal `pacman -Syu` replaces this package automatically.
+- Built from the exact tarball Arch's official 6.32.0-1 uses, with Arch's build
+  invocation; the only difference is the upstream-merged fix.
+- `pkgrel=1.1` sorts below the next official release (`6.32.0-2`, `6.33.0-1`,
+  ...), so a normal `pacman -Syu` replaces this package automatically.
 
-## When the fix is merged upstream
+## When 6.33 reaches Arch
 
-Delete this directory; the official package will contain it.
+Delete this directory and use the official package; 6.33 already contains the fix.
