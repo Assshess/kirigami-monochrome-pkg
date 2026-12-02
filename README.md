@@ -1,10 +1,11 @@
 # kirigami with monochrome ImageColors fix
 
 Local rebuild of Arch's `kirigami` 6.32.0-1 plus the fix that is already merged
-upstream (commit `473b6fcc`, MR !2227) but missed the 6.32.0 release.
-`ImageColors` returned an empty palette for black/white/gray images, so Plasma's
-"accent color from wallpaper" fell back to the color scheme's blue.
-Upstream bug: https://bugs.kde.org/show_bug.cgi?id=468299
+upstream in [MR !2227](https://invent.kde.org/frameworks/kirigami/-/merge_requests/2227)
+(commit `473b6fcc`) but missed the 6.32.0 release. `ImageColors` returned an empty palette for
+black/white/gray images, so Plasma's "accent color from wallpaper" fell back to
+the color scheme's blue. Upstream bug:
+https://bugs.kde.org/show_bug.cgi?id=468299
 
 ## Build and install
 
@@ -24,3 +25,8 @@ Upstream bug: https://bugs.kde.org/show_bug.cgi?id=468299
 ## When 6.33 reaches Arch
 
 Delete this directory and use the official package; 6.33 already contains the fix.
+
+## License
+
+The package is licensed under LGPL-2.0-only / LGPL-3.0-only, as declared in the
+`PKGBUILD`. The packaging files are provided as-is.
